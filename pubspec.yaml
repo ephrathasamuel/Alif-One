@@ -1,0 +1,41 @@
+name: alif_one
+description: "ALIF ONE, the customer app for Alif Car Import."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.5.3
+  url_launcher: ^6.3.2
+  image_picker: ^1.1.2
+  web: ^1.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/cars/
+    - assets/brand/
+    - assets/clips/
+    - assets/map/
+  fonts:
+    - family: Archivo
+      fonts:
+        - asset: assets/fonts/ArchivoText.ttf
+    - family: Roboto # fallback, bundled so the web app never asks Google for it
+      fonts:
+        - asset: assets/fonts/Roboto.ttf
+    - family: ArchivoWide
+      fonts:
+        - asset: assets/fonts/ArchivoWide.ttf
+    - family: ArchivoTitle
+      fonts:
+        - asset: assets/fonts/ArchivoTitle.ttf
