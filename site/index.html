@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alif Car Import, BYD and Leopard cars in Addis Ababa</title>
+<meta name="description" content="Turn a Leopard around in 3D, sit inside the real cars, and follow yours from China to Addis Ababa with Alif Car Import.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0b0b0c">
+<link rel="icon" type="image/png" href="img/favicon.png"><link rel="preload" href="fonts/ArchivoWide.ttf" as="font" type="font/ttf" crossorigin>
+<script src="mode.js"></script>
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<a class="skip" href="#cars">Skip to the cars</a>
+<header id="top"></header>
+
+<main>
+<div id="drive">
+  <div id="stage" aria-hidden="true"><div id="word"><span></span></div><div id="still"><img alt=""></div><canvas id="c"></canvas><div id="labels"></div><div id="load"></div></div>
+
+  <section id="hero" class="scene" data-scene="hero">
+    <div class="say"><h1>The Leopard has landed in Addis.</h1>
+      <p>Alif brings BYD, Toyota and Changan from China to Meskel Flower. Turn this one around, choose its colour, then ask for your price.</p>
+      <div class="row"><button class="btn" data-order>Build and get a quote</button><a class="btn line" href="#cars">See all cars</a></div></div>
+    <div class="deck"><button type="button" id="switch" class="btn line small" hidden>Switch this car</button><p id="spec"></p></div>
+  </section>
+
+  <section class="scene" data-scene="paint"><div class="say left"><h2>Six colours, under studio light.</h2><p>Pick one and watch the light move over the doors. Alif confirms which colours can be ordered for your car.</p><div id="paints" role="group" aria-label="Paint colour"></div><p id="paintname" aria-live="polite"></p></div></section>
+  <section class="scene" data-scene="power"><div class="say right"><h2>What moves it.</h2><p id="powertext"></p><dl id="power"></dl><small>Published figures for the China market version, range by the CLTC test.</small></div></section>
+  <section class="scene" data-scene="size"><div class="say left"><h2>Will it fit your gate?</h2><p>Measure your parking first. These are the published sizes, without the mirrors.</p><dl id="size"></dl></div></section>
+  <section class="scene" data-scene="night"><div class="say left"><h2>Made to be seen on the ring road.</h2><p>This is a studio model, built to the published size and shaped from Alif's own photos. The real ones are just below.</p><div class="row"><button class="btn" data-order>Build and get a quote</button><a class="btn line" id="close">See it up close</a></div></div></section>
+</div>
+
+<section id="cars" class="band"><div class="head"><h2>Cars Alif brings in</h2><p>Every photo comes from the posts of Alif Car Import, Addis Ababa.</p></div><div id="filters" role="group" aria-label="Filter the cars"></div><div id="grid"></div></section>
+
+<section id="lot" class="band" hidden><div class="head"><h2>New on the lot</h2><p>Put up by the people at Alif, with the price when they have it.</p></div><div class="posts"></div></section>
+
+<section id="journey"><div class="pin"><div class="map"><canvas id="map" role="img" aria-label="Map of the route from Shenzhen through Djibouti to Addis Ababa"></canvas></div>
+  <div class="steps"><h2>From Shenzhen to your street</h2><ol id="miles"></ol><p class="note">In My Alif, each step lights up when Alif confirms it, with the date.</p></div></div></section>
+
+<section id="films" class="band"><div class="head"><h2>Filmed at Alif</h2><p>Short films from Alif's own channel. They play from YouTube.</p></div><div id="reel"></div></section>
+
+<section id="pocket" class="band"><div class="phonewrap"><div class="phone"><div class="glass"><img id="phoneshot" alt="The ALIF ONE app showing a car on its way to Addis Ababa"></div></div></div>
+  <div><h2>Then follow it from anywhere.</h2><p>My Alif works here on the website, and ALIF ONE brings the same to your phone. Ask for a quotation, follow the ship, book your first service and talk to sales.</p>
+  <ul class="plain"><li><b>Orders</b><span>Seven steps, each with a date</span></li><li><b>Garage</b><span>Service, parts and warranty after handover</span></li><li><b>Trade in</b><span>Send photos of your old car and get an offer</span></li><li><b>Chat</b><span>Straight to the sales desk</span></li></ul>
+  <div class="row"><a class="btn" href="account.html">Go to My Alif</a><button class="btn line" id="getapp">Download the app</button></div><small>Demo with sample customers. Nothing you type is sent to Alif.</small></div></section>
+
+<section id="visit"><img src="img/brand/sign.webp" alt="The lit sign of Alif Car Import at night" loading="lazy"><div><h2>Come and close the door yourself.</h2><p id="open"></p>
+  <dl><dt>Where</dt><dd>Meskel Flower, by Dreamliner Hotel, in front of Zemen Bank, Addis Ababa</dd><dt>When</dt><dd>Monday to Saturday 9:00 to 19:00<br>Sunday 10:00 to 17:00</dd><dt>Call</dt><dd><a href="tel:+251976011111">+251 976 011 111</a><br><a href="tel:+251969696936">+251 969 696 936</a></dd></dl>
+  <div class="row"><a class="btn" href="tel:+251976011111">Call sales</a><a class="btn line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=ALIF%20CAR%20IMPORT%2C%20Addis%20Ababa%2C%20Ethiopia">Open the map</a><a class="btn line" target="_blank" rel="noopener" href="https://t.me/Alif_Car_Import">Telegram</a></div></div></section>
+</main>
+<footer id="foot"></footer>
+
+<script src="cars.js"></script><script src="content.js"></script><script src="core.js"></script><script src="site.js"></script>
+</body></html>
