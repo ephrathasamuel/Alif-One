@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/app/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="ALIF ONE, the app of Alif Car Import. Choose your car in 3D, follow the import and look after it.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0B0B0C">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ALIF ONE">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <title>ALIF ONE</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html,body{margin:0;height:100%;background:#0B0B0C;overscroll-behavior:none}
+    #splash{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:26px;background:#0B0B0C;transition:opacity .3s}
+    #splash img{width:170px}#splash p{margin:0;color:#ABA9AD;font:15px system-ui,sans-serif}
+    #splash .loading{display:block;width:230px;color:#F6F4F1}.truck{display:block;width:100%;overflow:visible}.truck .ink,.truck .tyre{fill:currentColor}.truck .red{fill:#D5121E}.truck .gap{fill:#0B0B0C}.truck .spoke{stroke:#0B0B0C;stroke-width:2;fill:none}.truck .road{stroke:#77757A;stroke-width:3;stroke-linecap:round;stroke-dasharray:26 14;fill:none;animation:road .5s linear infinite}.truck .roll{animation:roll .7s linear infinite}.truck .rig{animation:bump .36s ease-in-out infinite alternate}.truck .ride{animation:bump .29s ease-in-out infinite alternate}@keyframes road{to{stroke-dashoffset:40}}@keyframes roll{to{transform:rotate(360deg)}}@keyframes bump{to{transform:translateY(-1.4px)}}@media(prefers-reduced-motion:reduce){.truck *{animation:none!important}}
+  </style>
+</head>
+<body>
+  <div id="splash" role="status"><img src="assets/assets/brand/logo.png" alt="Alif Car Import"><span class="loading"><svg class="truck" viewBox="0 0 240 90" aria-hidden="true"><g class="rig"><g class="ride"><path class="ink" d="M34 53V41q0-4 4-5l11-2 9-13q2-3 6-3h38q4 0 7 3l12 12 17 3q6 1 6 7v10z"/><path class="gap" d="M56 33l7-9q1-2 3-2h13v11zM84 22h17q2 0 4 2l9 9H84z"/><circle class="tyre" cx="56" cy="52" r="8"/><circle class="tyre" cx="122" cy="52" r="8"/></g><path class="red" d="M12 60h162v7H12zM177 67V31q0-5 5-5h20q5 0 8 5l11 16q2 3 2 7v13z"/><path class="gap" d="M186 33h15q3 0 4 2l8 12h-27z"/><g class="roll" style="transform-origin:38px 71px"><circle class="tyre" cx="38" cy="71" r="9"/><path class="spoke" d="M38 66v10M33 71h10"/></g><g class="roll" style="transform-origin:62px 71px"><circle class="tyre" cx="62" cy="71" r="9"/><path class="spoke" d="M62 66v10M57 71h10"/></g><g class="roll" style="transform-origin:200px 71px"><circle class="tyre" cx="200" cy="71" r="9"/><path class="spoke" d="M200 66v10M195 71h10"/></g></g><path class="road" d="M0 83H240"/></svg></span><p id="slow" hidden>Still loading, the first visit takes a little longer.</p></div>
+  <script>
+    setTimeout(function(){var s=document.getElementById('slow');if(s)s.hidden=false},9000);
+    addEventListener('flutter-first-frame',function(){var s=document.getElementById('splash');s.style.opacity=0;setTimeout(function(){s.remove()},320)});
+  </script>
+  <script src="/content.js"></script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

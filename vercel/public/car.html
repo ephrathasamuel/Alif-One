@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>See this car in 3D, Alif Car Import</title>
+<meta name="description" content="Turn the car, change its colour, look inside and ask Alif for your price.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0b0b0c">
+<link rel="icon" type="image/png" href="img/favicon.png"><link rel="preload" href="fonts/ArchivoWide.ttf" as="font" type="font/ttf" crossorigin>
+<script src="mode.js"></script><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="pages.css">
+</head>
+<body class="page carpage">
+<a class="skip" href="#panel">Skip to the options</a>
+<header id="top"></header>
+<main>
+<section id="room">
+  <div id="view">
+    <button type="button" id="back" class="round" aria-label="Back"></button>
+    <div id="tabs" class="seg" role="group" aria-label="What to look at"></div>
+    <div id="stage"><div id="word" aria-hidden="true"><span></span></div><div id="still"><img alt=""></div><canvas id="c" tabindex="0" aria-label="3D model, drag to turn, arrow keys also turn it"></canvas><div id="labels"></div><div id="load"></div></div>
+    <div id="walk" hidden></div><div id="cab" hidden></div>
+    <button type="button" id="door" class="btn"></button>
+    <div id="tools3d"><div class="seg" id="modes" role="group" aria-label="Show"></div><div class="seg" id="views" role="group" aria-label="Look from"></div></div>
+  </div>
+  <div id="panel"></div>
+</section>
+<section class="wrap" id="more"></section>
+</main>
+<footer id="foot"></footer>
+<script src="cars.js"></script><script src="content.js"></script><script src="core.js"></script><script src="car.js"></script>
+</body></html>
