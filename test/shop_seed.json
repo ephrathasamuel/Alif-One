@@ -1,0 +1,166 @@
+{
+ "people": [],
+ "leads": {},
+ "slots": {},
+ "info": {
+  "leopard8": {
+   "contact": "Robel A."
+  },
+  "seagull": {
+   "contact": "Tsion M."
+  }
+ },
+ "visits": [
+  {
+   "id": "VS 94",
+   "name": "Kidist Abebe",
+   "phone": "",
+   "carId": "leopard5",
+   "at": "2026-12-26T13:48:00.000",
+   "by": "Mahlet D.",
+   "state": "waiting",
+   "with": "",
+   "end": ""
+  },
+  {
+   "id": "VS 93",
+   "name": "Yared Tadesse",
+   "phone": "",
+   "carId": "seagull",
+   "at": "2026-12-26T12:00:00.000",
+   "by": "Mahlet D.",
+   "state": "left",
+   "with": "Selam T.",
+   "end": "Wants a quotation",
+   "out": "2026-12-26T12:36:00.000"
+  }
+ ],
+ "bills": [
+  {
+   "id": "BL 91",
+   "ticketId": "RQ 1996",
+   "customer": "Hana Bekele",
+   "what": "First check, Sealion 06 EV",
+   "amount": 4500,
+   "by": "Dawit M.",
+   "at": "2026-09-22T15:00:00.000"
+  },
+  {
+   "id": "BL 92",
+   "ticketId": "",
+   "customer": "Dereje Worku",
+   "what": "Brake pads, Toyota Vitz",
+   "amount": 6800,
+   "by": "Dawit M.",
+   "at": "2026-12-26T13:00:00.000"
+  }
+ ],
+ "warranty": {
+  "draft": {
+   "covered": "Sample: motor, gearbox and electrical parts that fail in normal use.",
+   "time": "Sample: 2 years or 50,000 km, whichever comes first.",
+   "battery": "Sample: 5 years or 100,000 km for the driving battery.",
+   "not": "Sample: tyres, brake pads, glass, accidents and water damage.",
+   "claim": "Sample: call the service desk and bring the car with its order number."
+  },
+  "live": null,
+  "by": "",
+  "at": "",
+  "ok": "",
+  "okAt": ""
+ },
+ "media": {},
+ "lead": "leopard5",
+ "headline": "",
+ "n": 100,
+ "log": [],
+ "posts": [
+  {
+   "id": "P 100",
+   "by": "Selam T.",
+   "role": "sales",
+   "carId": "leopard7",
+   "name": "BYD Leopard 7",
+   "text": "Just off the transporter. Come and see it at Meskel Flower.",
+   "price": 7100000,
+   "sample": true,
+   "photos": [
+    "img/cars/leopard7_1.webp",
+    "img/cars/leopard7_0.webp",
+    "img/cars/leopard7_6.webp"
+   ],
+   "state": "live",
+   "review": "new",
+   "at": "2026-12-26T10:00:00.000"
+  }
+ ],
+ "payments": [
+  {
+   "id": "PM 94",
+   "orderId": "",
+   "billId": "BL 91",
+   "customer": "Hana Bekele",
+   "amount": 4500,
+   "method": "Telebirr",
+   "slip": "Sample 0391",
+   "by": "Eyob S.",
+   "at": "2026-09-22T17:00:00.000",
+   "checked": "Liya G."
+  },
+  {
+   "id": "PM 95",
+   "orderId": "AL 1987",
+   "customer": "Hana Bekele",
+   "amount": 4900000,
+   "method": "Bank transfer",
+   "slip": "Sample 0207",
+   "by": "Natnael W.",
+   "at": "2026-07-14T15:00:00.000",
+   "checked": "Liya G."
+  },
+  {
+   "id": "PM 96",
+   "orderId": "AL 2012",
+   "customer": "Rahel Tesfaye",
+   "amount": 3900000,
+   "method": "Bank transfer",
+   "slip": "Sample 0388",
+   "by": "Natnael W.",
+   "at": "2026-10-15T15:00:00.000",
+   "checked": "Liya G."
+  },
+  {
+   "id": "PM 97",
+   "orderId": "AL 2012",
+   "customer": "Rahel Tesfaye",
+   "amount": 3900000,
+   "method": "Bank transfer",
+   "slip": "Sample 0429",
+   "by": "Natnael W.",
+   "at": "2026-12-23T15:00:00.000",
+   "checked": "Liya G."
+  },
+  {
+   "id": "PM 98",
+   "orderId": "AL 2041",
+   "customer": "Hana Bekele",
+   "amount": 4200000,
+   "method": "Bank transfer",
+   "slip": "Sample 0412",
+   "by": "Natnael W.",
+   "at": "2026-11-16T15:00:00.000",
+   "checked": "Liya G."
+  },
+  {
+   "id": "PM 99",
+   "orderId": "AL 2029",
+   "customer": "Abdi Kemal",
+   "amount": 2800000,
+   "method": "Bank transfer",
+   "slip": "Sample 0431",
+   "by": "Natnael W.",
+   "at": "2026-12-25T12:00:00.000",
+   "checked": ""
+  }
+ ]
+}

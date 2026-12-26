@@ -1,0 +1,274 @@
+{
+ "orders": [
+  {
+   "id": "AL 2041",
+   "customer": "Hana Bekele",
+   "carId": "leopard8",
+   "paint": "Black",
+   "interior": "Tan",
+   "trim": "7 seats",
+   "note": "",
+   "status": "confirmed",
+   "price": 8400000,
+   "quoteNote": "Sample price. Includes shipping and clearance.",
+   "times": [
+    "2026-11-15T10:20:00.000",
+    "2026-11-23T10:20:00.000",
+    "2026-12-14T10:20:00.000"
+   ],
+   "owned": false,
+   "created": "2026-11-15T10:20:00.000"
+  },
+  {
+   "id": "AL 1987",
+   "customer": "Hana Bekele",
+   "carId": "sealion06ev",
+   "paint": "Sand white",
+   "interior": "Cream",
+   "trim": "Standard, Alif advises",
+   "note": "",
+   "status": "confirmed",
+   "price": 4900000,
+   "quoteNote": "Sample price.",
+   "times": [
+    "2026-05-26T10:20:00.000",
+    "2026-06-02T10:20:00.000",
+    "2026-06-19T10:20:00.000",
+    "2026-07-08T10:20:00.000",
+    "2026-07-13T10:20:00.000",
+    "2026-07-21T10:20:00.000",
+    "2026-07-23T10:20:00.000"
+   ],
+   "owned": true,
+   "created": "2026-05-26T10:20:00.000"
+  },
+  {
+   "id": "AL 2066",
+   "customer": "Bereket Alemu",
+   "carId": "leopard5",
+   "paint": "Graphite",
+   "interior": "Black",
+   "trim": "47.8 kWh long range",
+   "note": "Can it arrive before Easter?",
+   "status": "sent",
+   "price": null,
+   "quoteNote": "",
+   "times": [
+    "2026-12-25T10:20:00.000"
+   ],
+   "owned": false,
+   "created": "2026-12-25T10:20:00.000"
+  },
+  {
+   "id": "AL 2058",
+   "customer": "Meron Girma",
+   "carId": "leopard7",
+   "paint": "Lake blue",
+   "interior": "Tan",
+   "trim": "35.6 kWh battery",
+   "note": "",
+   "status": "accepted",
+   "price": 7100000,
+   "quoteNote": "Sample price.",
+   "times": [
+    "2026-12-20T10:20:00.000"
+   ],
+   "owned": false,
+   "created": "2026-12-20T10:20:00.000"
+  },
+  {
+   "id": "AL 2029",
+   "customer": "Abdi Kemal",
+   "carId": "leopard3",
+   "paint": "Sand white",
+   "interior": "Cream",
+   "trim": "Standard, Alif advises",
+   "note": "",
+   "status": "confirmed",
+   "price": 5600000,
+   "quoteNote": "Sample price.",
+   "times": [
+    "2026-10-29T10:20:00.000",
+    "2026-11-07T10:20:00.000",
+    "2026-11-26T10:20:00.000",
+    "2026-12-17T10:20:00.000",
+    "2026-12-22T10:20:00.000"
+   ],
+   "owned": false,
+   "created": "2026-10-29T10:20:00.000"
+  },
+  {
+   "id": "AL 2012",
+   "customer": "Rahel Tesfaye",
+   "carId": "tangl",
+   "paint": "Lake blue",
+   "interior": "Tan",
+   "trim": "Standard, Alif advises",
+   "note": "",
+   "status": "confirmed",
+   "price": 7800000,
+   "quoteNote": "Sample price.",
+   "times": [
+    "2026-10-07T10:20:00.000",
+    "2026-10-16T10:20:00.000",
+    "2026-11-04T10:20:00.000",
+    "2026-11-28T10:20:00.000",
+    "2026-12-04T10:20:00.000",
+    "2026-12-21T10:20:00.000",
+    "2026-12-26T10:20:00.000"
+   ],
+   "owned": false,
+   "created": "2026-10-07T10:20:00.000"
+  }
+ ],
+ "tickets": [
+  {
+   "id": "RQ 2070",
+   "customer": "Samrawit Hailu",
+   "type": "Trade in",
+   "title": "Toyota Yaris 2018",
+   "details": "64,000 km, good condition",
+   "status": "sent",
+   "assignee": null,
+   "reply": "",
+   "offer": null,
+   "photos": [],
+   "upgradeId": "yuanup",
+   "created": "2026-12-26T08:20:00.000"
+  },
+  {
+   "id": "RQ 2063",
+   "customer": "Rahel Tesfaye",
+   "type": "Test drive",
+   "title": "Leopard 8",
+   "details": "Saturday morning",
+   "status": "sent",
+   "assignee": null,
+   "reply": "",
+   "offer": null,
+   "photos": [],
+   "upgradeId": null,
+   "created": "2026-12-24T10:20:00.000"
+  },
+  {
+   "id": "RQ 1996",
+   "customer": "Hana Bekele",
+   "type": "Service",
+   "title": "First check for Sealion 06 EV",
+   "details": "Any weekday",
+   "status": "closed",
+   "assignee": "Dawit M.",
+   "reply": "All checked. Tyres rotated, software up to date.",
+   "offer": null,
+   "photos": [],
+   "upgradeId": null,
+   "created": "2026-09-21T10:20:00.000"
+  }
+ ],
+ "vehicles": [
+  {
+   "id": "VH 1990",
+   "customer": "Hana Bekele",
+   "carId": "sealion06ev",
+   "paint": "Sand white",
+   "orderId": "AL 1987",
+   "delivered": "2026-07-23T10:20:00.000"
+  }
+ ],
+ "chat": [
+  {
+   "customer": "Hana Bekele",
+   "text": "Hello, is the Leopard 8 on the ship already?",
+   "by": "",
+   "title": "",
+   "ref": "",
+   "at": "2026-12-14T11:20:00.000",
+   "seen": false
+  },
+  {
+   "customer": "Hana Bekele",
+   "text": "Yes, it left port this morning. I will write when it reaches Djibouti.",
+   "by": "Selam T.",
+   "title": "",
+   "ref": "",
+   "at": "2026-12-14T12:20:00.000",
+   "seen": false
+  },
+  {
+   "customer": "Bereket Alemu",
+   "text": "Good morning, how long does an import take?",
+   "by": "",
+   "title": "",
+   "ref": "",
+   "at": "2026-12-25T09:20:00.000",
+   "seen": false
+  }
+ ],
+ "notes": [
+  {
+   "customer": "Hana Bekele",
+   "text": "BYD Leopard 8. Your car is on the ship to Djibouti.",
+   "by": "",
+   "title": "Shipment in transit",
+   "ref": "AL 2041",
+   "at": "2026-12-14T10:20:00.000",
+   "seen": false
+  },
+  {
+   "customer": "Hana Bekele",
+   "text": "BYD Leopard 8. Your car has been found and inspected at the supplier.",
+   "by": "",
+   "title": "Sourced",
+   "ref": "AL 2041",
+   "at": "2026-11-23T10:20:00.000",
+   "seen": true
+  }
+ ],
+ "audit": [
+  {
+   "customer": "",
+   "text": "Milestone: Shipment in transit",
+   "by": "Yonas B., Import desk",
+   "title": "",
+   "ref": "AL 2041",
+   "at": "2026-12-14T10:20:00.000",
+   "seen": false
+  },
+  {
+   "customer": "",
+   "text": "Milestone: Customs clearance",
+   "by": "Yonas B., Import desk",
+   "title": "",
+   "ref": "AL 2029",
+   "at": "2026-12-22T10:20:00.000",
+   "seen": false
+  },
+  {
+   "customer": "",
+   "text": "Milestone: Delivered",
+   "by": "Yonas B., Import desk",
+   "title": "",
+   "ref": "AL 2012",
+   "at": "2026-12-26T10:20:00.000",
+   "seen": false
+  }
+ ],
+ "stock": {
+  "leopard5": "In the showroom",
+  "leopard8": "On the way",
+  "leopard7": "In the showroom",
+  "leopard3": "On order",
+  "sealion06ev": "In the showroom",
+  "tangl": "On the way",
+  "tang": "On order",
+  "sealion06h": "In the showroom",
+  "sealion05": "On order",
+  "songplus": "On order",
+  "yuanup": "On order",
+  "seagull": "On order",
+  "bz3x": "On order",
+  "q05": "On order"
+ },
+ "saved": [],
+ "n": 2100
+}

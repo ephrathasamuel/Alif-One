@@ -1,0 +1,38 @@
+{
+ "owner": [
+  "Hanan A.",
+  "Owner"
+ ],
+ "manager": [
+  "Bethel K.",
+  "Manager"
+ ],
+ "sales": [
+  "Selam T.",
+  "Sales desk"
+ ],
+ "showroom": [
+  "Mahlet D.",
+  "Showroom"
+ ],
+ "cashier": [
+  "Natnael W.",
+  "Car cashier"
+ ],
+ "servicecash": [
+  "Eyob S.",
+  "Service cashier"
+ ],
+ "accountant": [
+  "Liya G.",
+  "Accountant"
+ ],
+ "imports": [
+  "Yonas B.",
+  "Import desk"
+ ],
+ "service": [
+  "Dawit M.",
+  "Service desk"
+ ]
+}
