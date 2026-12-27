@@ -46,10 +46,14 @@ The "Download the app" button says the file is coming. Put the address of the fi
 | `lib/data/cars.dart` | Cars, photos, specs, official contacts, advisor matching |
 | `lib/screens/`, `lib/staff/` | Customer app and the pages of all nine staff roles |
 | `lib/store.dart`, `lib/shop.dart` | The two records and their rules, the same as `site/core.js` |
-| `showroom_src/main.js` | 3D showroom source, bundled to `web/showroom/showroom.js` |
+| `showroom_src/main.js` | 3D showroom: light, paint, turning and zooming. Bundled to `web/showroom/showroom.js` |
+| `showroom_src/models.js`, `shape.js` | Sizes and shape of every car. `bake.js` and `pack.js` turn them into the small files in `web/showroom/cars/`, so no phone has to build a car |
+| `site/img/poster/` | Pictures of the 3D cars, shown until the live 3D is ready |
 | `showroom_src/media.js` | Real scans (GLB) and 360 photos, bundled to `web/showroom/media.js` |
 | `api/` | The AI advisor on the server |
 | `lib/platform/` | Web embedding. `embed_native.dart` is where the iOS and Android web view goes |
+
+After a change to the shape of a car: `node tool/bake_cars.mjs`, then `node tool/posters.mjs`. Both files say what they need.
 
 Rebuild the 3D page: `npx esbuild showroom_src/main.js --bundle --minify --format=iife --target=es2021 --outfile=web/showroom/showroom.js` (needs `three` installed). For `media.js` add `--define:import.meta.url=document.baseURI`.
 

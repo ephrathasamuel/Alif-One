@@ -17,7 +17,8 @@ const data = { needs, interiors: words(src, /const interiors = \[([^\]]*)\]/), c
 if (cars.length < 10 || paints.length !== 6 || data.miles.length !== 7 || Object.keys(needs).length !== 8 || route.length < 10) throw new Error('Could not read the app data, check lib/data/cars.dart');
 for (const c of cars) for (const n of [...c.walk, ...c.more, ...c.inside]) if (!fs.existsSync(at(`assets/cars/${c.id}_${n}.webp`))) throw new Error(`Missing photo ${c.id}_${n}`);
 fs.mkdirSync(OUT, { recursive: true }); cp('site', '.'); fs.writeFileSync(path.join(OUT, 'cars.js'), 'window.ALIF=' + JSON.stringify(data));
-cp('assets/cars', 'img/cars'); cp('assets/clips', 'img/clips'); cp('assets/brand', 'img/brand'); cp('assets/fonts', 'fonts'); cp('web/favicon.png', 'img/favicon.png'); cp('web/showroom/showroom.js', 'stage.js'); for (const f of ['media.html', 'media.js', 'draco']) cp('web/showroom/' + f, f);
+cp('assets/cars', 'img/cars'); cp('assets/clips', 'img/clips'); cp('assets/brand', 'img/brand'); cp('assets/fonts', 'fonts'); cp('web/favicon.png', 'img/favicon.png'); cp('web/showroom/showroom.js', 'stage.js'); for (const f of ['media.html', 'media.js', 'draco', 'cars']) cp('web/showroom/' + f, f);
+for (const c of cars) { if (!fs.existsSync(at(`web/showroom/cars/${c.id}.bin`))) throw new Error(`No 3D file for ${c.id}, run tool/bake_cars.mjs`); for (const t of ['dark', 'light']) if (!fs.existsSync(at(`site/img/poster/${c.id}_${t}.webp`))) throw new Error(`No 3D picture for ${c.id}, run tool/posters.mjs`); }
 if (!process.argv.includes('--site')) { fs.rmSync(path.join(OUT, 'app'), { recursive: true, force: true });
   // Only the drawing engine this build uses, without the debug files: about 30 MB less to upload.
   fs.cpSync(at('build/web_site'), path.join(OUT, 'app'), { recursive: true, filter: (f) => !/\.symbols$|[\\/]canvaskit[\\/](skwasm|wimp|experimental)/.test(f) }); }
