@@ -48,7 +48,7 @@
       ]
     },
     {
-      "source": "/(img|fonts)/(.*)",
+      "source": "/(app/showroom/cars|cars|img|fonts)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

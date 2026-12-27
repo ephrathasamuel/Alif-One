@@ -24,18 +24,33 @@ const heading = (t, act2, url, more = {}) => el('div', { className: 'heading' },
 const smallMap = (n) => { const cv = el('canvas', { attr: { 'aria-hidden': 'true' } }), d = () => cv.isConnected && routeMap(cv, n); requestAnimationFrame(d); document.fonts?.ready.then(d); themeWatch.push(d); return cv; };
 const openNow = () => { const n = new Date(Date.now() + 3 * 36e5), day2 = n.getUTCDay(), h = n.getUTCHours() + n.getUTCMinutes() / 60, [a, b] = day2 ? [9, 19] : [10, 17]; return h >= a && h < b ? [`Open now, until ${b}:00`, 'good'] : [`Closed now, opens ${h < a ? `today at ${a}:00` : `tomorrow at ${day2 === 6 ? 10 : 9}:00`}`, '']; };
 
-// ---- Home. Plain page scrolling, no 3D running behind it: the 3D car is one touch away.
+// The live 3D car of the home page. It sits in its own box and scrolls away with the page. It draws only while it is
+// touched, so scrolling stays smooth. A picture of the same car is there from the first moment.
+function phoneStage() {
+  let lead = '', paint = paints[0], live = false; const name = el('b', { textContent: paint.name, attr: { 'aria-live': 'polite' } });
+  const box = el('div', { id: 'stage' }, el('div', { id: 'word', attr: { 'aria-hidden': 'true' } }, el('span')), el('div', { id: 'still' }, el('img', { alt: '' })), el('canvas', { id: 'c', tabIndex: 0, attr: { 'aria-label': '3D model, swipe to turn it, two fingers to zoom' } }), el('div', { id: 'labels' }), el('div', { id: 'load' }, truck('Loading the 3D car')));
+  const dots = el('div', { className: 'dots', attr: { role: 'group', 'aria-label': 'Paint colour' } }, paints.map((p) => { const b = el('button', { type: 'button', className: p.matte ? 'matte' : '', attr: { 'aria-label': p.name, 'aria-pressed': p === paint }, onclick: () => { paint = p; press(dots, b); name.textContent = p.name; Stage.tell({ color: p.hex, finish: p.matte ? 'matte' : 'gloss' }); } }); b.style.setProperty('--c', p.hex); return b; }));
+  const under = el('div', { className: 'under' }, dots, el('p', {}, name, ' Swipe to turn, pinch to zoom'));
+  const show = () => { const c = car(shop.lead); if (c.id !== lead) { lead = c.id; const w = $('#word', box); $('span', w).textContent = c.name; w.style.setProperty('--n', Math.max(7, c.name.length)); if (live) Stage.tell({ model: lead }); } if (box.isConnected) poster(lead); };
+  const start = () => { if (live) return; live = true; Stage.tell({ zoom: false, ring: false }); Stage.start({ model: lead, color: paint.hex, auto: 0 }, (ok) => { if (!ok) under.hidden = true; }); };
+  themeWatch.push(show); addEventListener('resize', show);
+  new IntersectionObserver(([e]) => Stage.tell({ pause: !e.isIntersecting })).observe(box);
+  // After the page itself is ready, and not in the middle of a scroll
+  let quiet = 0; const later = () => { clearTimeout(quiet); if (!live) quiet = setTimeout(start, 250); }; addEventListener('scroll', later, { passive: true }); document.readyState === 'complete' ? later() : addEventListener('load', later); box.addEventListener('pointerdown', start, { once: true });
+  return { box, dots: under, show, url: (hash = '') => carUrl(lead, paint === paints[0] ? {} : { paint: paint.name }) + hash };
+}
+// ---- Home
 function phoneHome() {
   if (location.hash === '#cars') return location.replace('explore.html');
-  $('#foot').remove(); phoneBar(''); phoneTabs(0);
-  phonePage(() => {
+  $('#foot').remove(); $('#drive').remove(); phoneBar(''); phoneTabs(0); const three = phoneStage(), to3d = (hash, more, ...kids) => el('a', { ...more, href: carUrl(shop.lead) + hash, onclick: (e) => { e.currentTarget.href = three.url(hash); } }, kids);
+  phonePage(() => { requestAnimationFrame(three.show);
     const lead = car(shop.lead), leo = lead.name.startsWith('Leopard'), o = me && !desk ? mine.orders() : [], on = o.find((x) => isOpen(x) && x.status === 'confirmed') || o.find(isOpen), here = shown().filter((c) => rec.stock[c.id] === STOCK[0]), list = here.length ? here : shown(), posts = livePosts().slice(0, 6), n = me ? mine.unread() : 0, [open, tone2] = openNow();
     return [
-      el('section', { className: 'front' }, el('img', { className: leo ? 'three' : '', src: leo ? 'img/brand/line_371_2.webp' : cover(lead), alt: leo ? 'Three Leopards from Alif stock parked in Addis Ababa' : full(lead), fetchPriority: 'high' }),
+      el('section', { className: 'front' },
         el('div', { className: 'over' }, el('i', { className: 'mark', attr: { role: 'img', 'aria-label': 'Alif Car Import' } }), desk ? el('a', { className: 'chip', href: 'staff.html', textContent: 'My desk' }) : me ? [el('a', { className: 'round', href: 'account.html#chat', attr: { 'aria-label': 'Chat with sales' } }, icon(PI.chat)), el('a', { className: 'round', href: 'account.html#alerts', attr: { 'aria-label': n ? `Alerts, ${n} new` : 'Alerts' } }, icon(IC.bell), n > 0 && el('i', { textContent: String(n) }))] : el('a', { className: 'chip', href: 'login.html', textContent: 'Sign in' })),
-        el('div', { className: 'words' }, el('h1', { textContent: shop.headline || (me && !desk ? `Hello ${me.split(' ')[0]},\nmeet the ${lead.name}.` : `The ${leo ? 'Leopard' : lead.name} has landed in Addis.`) }), el('div', { className: 'pair2' }, el('a', { className: 'btn', href: carUrl(lead.id), textContent: 'Open in 3D' }), el('a', { className: 'btn dark', href: 'find.html', textContent: 'Help me choose' })), may() && btn('Switch this car', switchCar, 'dark small'))),
+        el('h1', { textContent: shop.headline || (me && !desk ? `Hello ${me.split(' ')[0]},\nmeet the ${lead.name}.` : `The ${leo ? 'Leopard' : lead.name} has landed in Addis.`) }), three.box, three.dots, el('div', { className: 'pair2' }, to3d('', { className: 'btn' }, 'See it up close'), el('a', { className: 'btn line', href: 'find.html', textContent: 'Help me choose' })), may() && btn('Switch this car', switchCar, 'line small')),
       el('a', { className: 'track', href: on ? `account.html#order/${encodeURIComponent(on.id)}` : 'account.html#orders' }, smallMap(on ? SAIL[step(on)] : 0.5), el('span', {}, el('span', {}, el('b', { textContent: on ? full(car(on.carId)) : 'From Shenzhen to your street' }), on ? pill(orderText(on), tone(on)) : el('small', { textContent: 'Follow every step of your car here.' })), on && el('small', { textContent: `${step(on) + 1} of 7` }), icon(IC.right))),
-      el('div', { className: 'quick3' }, el('a', { href: carUrl(lead.id) + '#build' }, icon(PI.tune), 'Order a car'), el('a', { href: 'account.html#tradein' }, icon(PI.swap), 'Trade in'), el('button', { type: 'button', onclick: () => contact() }, icon(PI.call), 'Call sales')),
+      el('div', { className: 'quick3' }, to3d('#build', {}, icon(PI.tune), 'Order a car'), el('a', { href: 'account.html#tradein' }, icon(PI.swap), 'Trade in'), el('button', { type: 'button', onclick: () => contact() }, icon(PI.call), 'Call sales')),
       posts.length > 0 && [heading('New on the lot'), el('div', { className: 'slide' }, posts.map((p) => el('button', { type: 'button', className: 'pcard', onclick: () => openPost(p) }, el('span', { className: 'ph' }, el('img', { src: photoSrc(p.photos[0]), alt: '', loading: 'lazy', decoding: 'async' })), el('span', { className: 'in' }, el('b', { textContent: p.name }), el('span', { textContent: `${p.price ? birr(p.price) : 'Price on request'}${p.sample ? ', sample' : ''}` })))))],
       heading(here.length ? 'In the showroom now' : 'Cars at Alif', 'All cars', 'explore.html'), el('div', { className: 'slide' }, list.map(phoneCard)),
       heading('Filmed at Alif', 'YouTube', YT, out), el('div', { className: 'slide films' }, [...cars.flatMap((c) => c.clips), ...other].map(filmBtn)),

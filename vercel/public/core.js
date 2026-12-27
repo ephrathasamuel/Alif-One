@@ -313,10 +313,12 @@ function routeMap(cv, sail, wide = false) {
 // ---- the 3D stage. Needs #stage with #c and #labels in the page.
 const Stage = { ready: false, queue: [], tell(m) { if (this.ready) window.alif(m); else this.queue.push(m); },
   start(query, done = () => {}) { window.alifStage = new URLSearchParams({ theme: theme(), ...query }).toString(); const fail = () => { $('#stage').classList.add('on', 'flat'); done(false); };
-    requestAnimationFrame(() => setTimeout(() => document.body.append(el('script', { src: 'stage.js', onerror: fail, onload: () => { if (!window.alif) return fail(); this.ready = true; this.queue.splice(0).forEach((m) => window.alif(m)); done(true); window.alifWarm.then(() => requestAnimationFrame(() => $('#stage').classList.add('on'))); } })), 60)); } };
+    requestAnimationFrame(() => setTimeout(() => document.body.append(el('script', { src: 'stage.js', onerror: fail, onload: () => { if (!window.alif) return fail(); this.ready = true; this.queue.splice(0).forEach((m) => window.alif(m)); done(true); window.alifWarm.then((ok) => { if (ok === false) return fail(); requestAnimationFrame(() => $('#stage').classList.add('on')); }); } })), 60)); } };
 const APP_FILE = ''; // put the address of the app file here once it is built
 function getApp() { if (APP_FILE) return void (location.href = APP_FILE); sheet('Download the app', el('p', { textContent: 'The app file is not out yet. Everything it does already works here on the website, in My Alif.' }), el('div', { className: 'row' }, linkBtn('Go to My Alif', 'account.html'))); }
-const still = (id) => `img/still/${id}.webp`;
+// A picture of the 3D car, in the same place and size, until the live one is ready. at: where the camera script puts the car.
+const poster = (id, at = {}) => { const box = $('#stage'), i = $('#still img'); if (!box || !i || box.classList.contains('on')) return; const src = `img/poster/${id}_${theme()}.webp`; if (i.getAttribute('src') !== src) { i.alt = ''; i.src = src; } box.classList.add('posted');
+  const w = box.clientWidth, h = box.clientHeight, a = w / h, f = Math.tan(14 * Math.PI / 180), far = Math.max((a < 1.3 ? 2.9 : 3.2) / (f * a), 1.45 / f), own = Math.max(3.2 / (f * 1.6), 1.45 / f); Object.assign(i.style, { height: `${h * own / (far * (at.k || 1))}px`, left: `${w / 2 + (at.x || 0) * w}px`, top: `${h / 2 + (at.y || 0) * h}px` }); };
 
 // ---- header, footer, light and dark
 const theme = () => root.dataset.theme, themeWatch = [];

@@ -6,7 +6,7 @@ const on = new Set();
 // ---- 3D stage
 function dress() {
   document.title = `${full(c)}, Alif Car Import`; $('#word span').textContent = c.name; const w = $('#word'); w.style.setProperty('--n', Math.max(6, c.name.length)); w.classList.remove('swap'); void w.offsetWidth; w.classList.add('swap');
-  if (flat) $('#still img').src = cover(c);
+  if (flat) { $('#stage').classList.remove('posted'); $('#still img').removeAttribute('style'); $('#still img').src = cover(c); } else if (paint === paints[0]) poster(c.id);
 }
 const pickPaint = (p) => { paint = p; Stage.tell({ color: p.hex, finish: p.matte ? 'matte' : 'gloss' }); remember(); };
 const remember = () => history.replaceState(null, '', carUrl(c.id, paint === paints[0] ? {} : { paint: paint.name }) + (building ? '#build' : ''));
