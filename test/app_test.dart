@@ -113,6 +113,23 @@ void main() {
     sem.dispose();
   });
 
+  testWidgets('lists open in our own sheet and keep the choice', (t) async {
+    await open(t, const Size(390, 844), view: 'staff');
+    store.deskIn(Desk.showroom); await t.pump(const Duration(seconds: 1));
+    await tap(t, find.text('New visitor'));
+    await t.enterText(find.byType(TextField).first, 'Test Guest');
+    await tap(t, find.text('Not sure yet'));
+    expect(find.text('BYD Leopard 5'), findsOneWidget);
+    await tap(t, find.text('BYD Leopard 5'));
+    expect(find.text('Not sure yet'), findsNothing); expect(find.text('BYD Leopard 5'), findsOneWidget);
+    await tap(t, find.text('Write down'));
+    expect(store.visits.any((v) => v['name'] == 'Test Guest' && v['carId'] == 'leopard5'), isTrue);
+    store.deskIn(Desk.manager); await t.pump(const Duration(seconds: 1));
+    final job = store.tickets.firstWhere((x) => x.assignee == null && x.type == 'Test drive');
+    await tap(t, find.text('Give to')); await tap(t, find.text('Mahlet D.').last);
+    expect(job.assignee, 'Mahlet D.'); expect(t.takeException(), isNull);
+  });
+
   for (final d in Desk.values) {
     testWidgets('${deskText[d]} pages, wide and narrow', (t) async {
       for (final s in [const Size(1200, 800), const Size(390, 844)]) {

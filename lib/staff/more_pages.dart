@@ -32,7 +32,31 @@ Future<void> _form(BuildContext context, String heading, String button, List<Tex
 
 Widget _money(TextEditingController c, String label) => TextField(controller: c, keyboardType: TextInputType.number, inputFormatters: _digits, decoration: InputDecoration(labelText: label));
 Widget _text(TextEditingController c, String label, {int max = 40, int lines = 1, TextInputType? keys}) => TextField(controller: c, maxLines: lines, keyboardType: keys, inputFormatters: [LengthLimitingTextInputFormatter(max)], decoration: InputDecoration(labelText: label));
-Widget _choose(String label, String value, Map<String, String> items, ValueChanged<String> onPick) => DropdownButtonFormField<String>(initialValue: value, isExpanded: true, decoration: InputDecoration(labelText: label), items: [for (final e in items.entries) DropdownMenuItem(value: e.key, child: Text(e.value, overflow: TextOverflow.ellipsis))], onChanged: (v) => onPick(v!));
+/// One row in a list to choose from.
+typedef _Item = ({String id, String text, String? note, String? photo, bool off});
+_Item _item(String id, String text, {String? note, String? photo, bool off = false}) => (id: id, text: text, note: note, photo: photo, off: off);
+_Item _carItem(Car c) { final p = store.priceOf(c.id); return _item(c.id, c.full, note: '${store.stock[c.id] ?? stockStates[2]}, ${p == null ? 'price on request' : '${p.$2.startsWith('Sample') ? 'sample price ' : ''}${birr(p.$1)}'}', photo: c.coverPhoto); }
+
+/// The list itself, up from the bottom. Gives back the id, or null when nothing was chosen.
+Future<String?> _chooseFrom(BuildContext context, String heading, List<_Item> items, [String? value]) => showModalBottomSheet<String>(
+      context: context, isScrollControlled: true, constraints: BoxConstraints(maxWidth: 620, maxHeight: MediaQuery.sizeOf(context).height * .74),
+      builder: (c) => SafeArea(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Padding(padding: const EdgeInsets.fromLTRB(20, 0, 20, 10), child: Text(heading, style: title(21))),
+        Flexible(child: ListView(shrinkWrap: true, padding: const EdgeInsets.fromLTRB(12, 0, 12, 14), children: [
+          for (final x in items) Opacity(opacity: x.off ? .5 : 1, child: Tap(radius: 12, selected: x.id == value, onTap: x.off ? null : () { if (sheetOpen(c)) Navigator.pop(c, x.id); }, child: Container(
+            constraints: const BoxConstraints(minHeight: 56), padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
+            child: Row(children: [
+              if (x.photo != null) Padding(padding: const EdgeInsets.only(right: 13), child: ClipRRect(borderRadius: BorderRadius.circular(8), child: SizedBox(width: 66, height: 46, child: Photo(x.photo!)))),
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(x.text, style: face(15.5, weight: 620)), if (x.note != null) Text(x.note!, style: face(13.5, color: C.deskMute))])),
+              if (x.id == value) Icon(Icons.check_rounded, size: 22, color: C.redText),
+            ])))),
+        ])),
+      ])));
+
+Widget _choose(BuildContext context, String label, String value, List<_Item> items, ValueChanged<String> onPick) => Semantics(button: true, child: InkWell(
+      borderRadius: BorderRadius.circular(12),
+      onTap: () async { FocusScope.of(context).unfocus(); final v = await _chooseFrom(context, label, items, value); if (v != null && context.mounted) onPick(v); },
+      child: InputDecorator(decoration: InputDecoration(labelText: label, suffixIcon: Icon(Icons.expand_more_rounded, size: 22, color: C.deskMute)), child: Text(items.firstWhere((x) => x.id == value).text, overflow: TextOverflow.ellipsis, style: face(16)))));
 
 // ---- owner ----
 class _Today extends StatelessWidget {
@@ -77,10 +101,12 @@ class _GiveTo extends StatelessWidget {
   const _GiveTo(this.t);
   final Ticket t;
   @override
-  Widget build(BuildContext context) => Align(alignment: Alignment.centerLeft, child: PopupMenuButton<String>(
-        color: C.card, tooltip: 'Give ${t.title} to',
-        onSelected: (p) => toast(context, store.assign(t.id, p) ?? '$p has it. The customer knows.'),
-        itemBuilder: (_) => [for (final e in deskNeeds.entries) if (e.value.contains(t.type)) PopupMenuItem(value: deskPerson[e.key]!, enabled: deskPerson[e.key] != t.assignee, child: Text('${deskPerson[e.key]}, ${deskText[e.key]!.toLowerCase()}', style: face(15)))],
+  Widget build(BuildContext context) => Align(alignment: Alignment.centerLeft, child: Tap(
+        radius: 12, label: 'Give ${t.title} to',
+        onTap: () async {
+          final p = await _chooseFrom(context, 'Give to', [for (final e in deskNeeds.entries) if (e.value.contains(t.type)) _item(deskPerson[e.key]!, deskPerson[e.key]!, note: deskPerson[e.key] == t.assignee ? 'Has it now' : deskText[e.key]!, off: deskPerson[e.key] == t.assignee)], t.assignee);
+          if (p != null && context.mounted) toast(context, store.assign(t.id, p) ?? '$p has it. The customer knows.');
+        },
         child: Container(constraints: const BoxConstraints(minHeight: 46), padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11), decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: C.rule)), child: Row(mainAxisSize: MainAxisSize.min, children: [Text(t.assignee == null ? 'Give to' : 'Give to someone else', style: face(15, weight: 640)), const SizedBox(width: 6), const Icon(Icons.expand_more_rounded, size: 20)])),
       ));
 }
@@ -116,7 +142,7 @@ class _Visitors extends StatelessWidget {
   void add(BuildContext context) {
     final name = TextEditingController(), phone = TextEditingController();
     var pick = '';
-    _form(context, 'New visitor', 'Write down', [name, phone], (c, set) => [_text(name, 'Name'), _text(phone, 'Phone, only if they want a call', max: 20, keys: TextInputType.phone), _choose('Came to see', pick, {'': 'Not sure yet', for (final c in cars) c.id: c.full}, (v) => pick = v)], () => store.visit(name.text, phone: phone.text, carId: pick), done: 'Written down. Sales can see it now.');
+    _form(context, 'New visitor', 'Write down', [name, phone], (c, set) => [_text(name, 'Name'), _text(phone, 'Phone, only if they want a call', max: 20, keys: TextInputType.phone), _choose(c, 'Came to see', pick, [_item('', 'Not sure yet'), for (final x in cars) _carItem(x)], (v) => set(() => pick = v))], () => store.visit(name.text, phone: phone.text, carId: pick), done: 'Written down. Sales can see it now.');
   }
   void finish(BuildContext context, Rec v) => formSheet(context, '${v['name']} is leaving', (c, _) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Text('How did it go?', style: face(15, color: C.deskMute)), const SizedBox(height: 12), for (final e in visitEnds) Padding(padding: const EdgeInsets.only(bottom: 8), child: OutlinedButton(onPressed: () { if (!sheetOpen(c)) return; Navigator.pop(c); toast(context, store.leave(v['id'], e) ?? 'Saved.'); }, child: Text(e)))]));
   @override
@@ -205,9 +231,9 @@ class _Bills extends StatelessWidget {
   const _Bills();
   void add(BuildContext context) {
     final name = TextEditingController(), what = TextEditingController(), sum = TextEditingController();
-    final t = {'': 'Someone at the desk', for (final x in store.tickets) if (deskNeeds[Desk.service]!.contains(x.type) && x.type != 'Trade in' && !store.bills.any((b) => b['ticketId'] == x.id)) x.id: '${x.customer}, ${x.title}'};
+    final t = [_item('', 'Someone at the desk'), for (final x in store.tickets) if (deskNeeds[Desk.service]!.contains(x.type) && x.type != 'Trade in' && !store.bills.any((b) => b['ticketId'] == x.id)) _item(x.id, x.customer, note: '${x.type}: ${x.title}')];
     var pick = '';
-    _form(context, 'New bill', 'Send to the cashier', [name, what, sum], (c, set) => [_choose('For', pick, t, (v) => set(() => pick = v)), if (pick.isEmpty) _text(name, 'Customer'), _text(what, 'What was done or sold', max: 80), _money(sum, 'Amount in birr')], () => store.bill(ticketId: pick, customer: name.text, what: what.text, amount: _birr(sum)), done: 'Sent to the service cashier.');
+    _form(context, 'New bill', 'Send to the cashier', [name, what, sum], (c, set) => [_choose(c, 'For', pick, t, (v) => set(() => pick = v)), if (pick.isEmpty) _text(name, 'Customer'), _text(what, 'What was done or sold', max: 80), _money(sum, 'Amount in birr')], () => store.bill(ticketId: pick, customer: name.text, what: what.text, amount: _birr(sum)), done: 'Sent to the service cashier.');
   }
   @override
   Widget build(BuildContext context) => _pad([
@@ -238,7 +264,7 @@ void _editPost(BuildContext context, [Rec? p]) {
   var pick = (p?['carId'] ?? cars.first.id) as String, draft = false;
   _form(context, p == null ? 'New post' : 'Edit the post', 'Post it', [name, price, text], (c, set) => [
     _PhotoPick(photos),
-    _choose('Car', pick, {for (final c in cars) c.id: c.full, '': 'Another car'}, (v) => set(() => pick = v)),
+    _choose(c, 'Car', pick, [for (final x in cars) _carItem(x), _item('', 'Another car', note: 'Write its name yourself')], (v) => set(() => pick = v)),
     if (pick.isEmpty) _text(name, 'Name of the car', max: 60), _money(price, 'Price in birr, empty for: on request'), _text(text, 'What should people know?', max: 400, lines: 3),
     CheckboxListTile(contentPadding: EdgeInsets.zero, controlAffinity: ListTileControlAffinity.leading, value: draft, onChanged: (v) => set(() => draft = v!), title: Text('Keep it as a draft for now', style: face(15))),
   ], () => store.post(id: p?['id'], carId: pick, name: pick.isEmpty ? name.text : carById(pick).full, price: _birr(price), text: text.text, photos: photos, draft: draft), done: 'Saved.');
