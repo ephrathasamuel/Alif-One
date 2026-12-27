@@ -41,6 +41,7 @@ The "Download the app" button says the file is coming. Put the address of the fi
 | Path | What |
 |---|---|
 | `site/` | The website. `core.js` holds the same rules as `lib/store.dart` |
+| `site/phone.js`, `site/phone.css` | The website on phones up to 860 px wide: the same screens and tabs as the app. `explore.html` and `more.html` are phone pages |
 | `lib/store.dart` | The shared record and every business rule. Replace its storage with the real API |
 | `lib/data/cars.dart` | Cars, photos, specs, official contacts, advisor matching |
 | `lib/screens/`, `lib/staff/` | Customer app and the pages of all nine staff roles |

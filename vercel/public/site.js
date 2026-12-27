@@ -1,4 +1,6 @@
 // The landing page. Which car opens it is the choice of the owner, on the staff page.
+if (small.matches) phoneHome(); else bigPage();
+function bigPage() {
 const HEAD = () => $('header').offsetHeight;
 let model = shop.lead, paint = paints[0], spin = 0, held = false, flat = false;
 function pickModel(id) {
@@ -12,7 +14,7 @@ function pickModel(id) {
 }
 const heroStill = () => { if (!flat) return; const i = $('#still img'); i.classList.add('photo'); i.src = cover(car(model)); }; // only where 3D is not possible
 // Visitors see the one car the owner chose. Only the owner gets the button that switches it.
-$('#switch').onclick = () => { const d = sheet('Which car opens the website?', el('div', { className: 'pick' }, cars.map((c) => el('button', { type: 'button', attr: { 'aria-pressed': c.id === shop.lead }, onclick: () => { d.close(); toast(staff.landing(c.id, shop.headline) || `Online. The page opens with the ${c.name}.`); } }, el('img', { src: cover(c), alt: '' }), c.name)))); d.classList.add('wide'); };
+$('#switch').onclick = switchCar;
 function drawHead() { $('#switch').hidden = !may(); $('h1').textContent = shop.headline || `The ${car(shop.lead).name.startsWith('Leopard') ? 'Leopard' : car(shop.lead).name} has landed in Addis.`; }
 for (const p of paints) { const b = el('button', { type: 'button', attr: { 'aria-label': p.name }, onclick: () => pickPaint(p) }); b.style.setProperty('--c', p.hex); $('#paints').append(b); }
 function pickPaint(p) { paint = p; press($('#paints'), $$('#paints button')[paints.indexOf(p)]); $('#paintname').textContent = p.name; Stage.tell({ color: p.hex, finish: p.matte ? 'matte' : 'gloss' }); }
@@ -70,3 +72,4 @@ $('#phoneshot').src = 'img/phone.webp';
 drawHead(); pickPaint(paint); pickModel(model); showCars('All'); showPosts(); moveStage(); themeWatch.push(drawMap); document.fonts?.ready.then(drawMap);
 let was = shop.lead, seen = shown().length; watchers.push(() => { drawHead(); showPosts(); if (shown().length !== seen) { seen = shown().length; $$('#filters button').forEach((b) => { b.textContent = `${b.dataset.k} ${shown().filter(groups[b.dataset.k]).length}`; }); showCars($('#filters [aria-pressed=true]').dataset.k); } if (shop.lead !== was) { was = shop.lead; pickModel(was); } });
 Stage.tell({ ring: false }); Stage.start({ model, color: paint.hex, auto: 0, free: 0 }, (ok) => { if (!ok) { flat = true; root.classList.add('flat'); heroStill(); return; } moveStage(); window.alif({ cam: {}, jump: true }); });
+}

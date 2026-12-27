@@ -52,16 +52,21 @@ function cabin(first) { // -1 is the 3D cabin, the others are photos of this car
 const dots = () => { const name = el('b', { textContent: paint.name, attr: { 'aria-live': 'polite' } }), box = el('div', { className: 'dots', attr: { role: 'group', 'aria-label': 'Paint colour' } }); paints.forEach((p) => { const b = el('button', { type: 'button', attr: { 'aria-label': p.name, 'aria-pressed': p === paint }, className: p.matte ? 'matte' : '', onclick: () => { press(box, b); name.textContent = p.name; pickPaint(p); if (sitting) goOut(); else if (tab !== '3D') { tab = '3D'; drawView(); } } }); b.style.setProperty('--c', p.hex); box.append(b); }); return el('div', { className: 'group' }, el('h3', {}, 'Outside ', name), box); };
 const cabins = () => el('div', { className: 'group' }, el('h3', { textContent: 'Cabin colour' }), choices(interiors, inside, (v) => { inside = v; Stage.tell({ cabin: CAB[v] }); if (sitting) cabinView(-1); }, 'Cabin colour'));
 function drawPanel() {
-  const p = $('#panel'), pp = priceOf(c.id); if (building) return drawBuild(p);
+  const p = $('#panel'), pp = priceOf(c.id); if (building) { drawBuild(p); return phoneCar(p); }
   p.replaceChildren(el('div', { className: 'name' }, el('div', {}, el('h1', { textContent: full(c) }), el('p', { textContent: c.line })), heart(c)),
     el('p', { className: 'chips' }, pill(rec.stock[c.id] || STOCK[2], rec.stock[c.id] === STOCK[0] ? 'good' : 'wait'), pill(String(c.year)), pill(c.type), pill(`${c.seats} seats`)), dots(), cabins(),
     el('div', { className: 'price' }, el('b', { textContent: pp ? birr(pp.price) : 'Price on request' }), el('span', { textContent: pp ? `${pp.text}. Your quotation has the final price.` : 'Alif sends the full price in your quotation, with shipping and clearance.' })),
     el('div', { className: 'row' }, btn('Build and get a quote', () => { building = true; remember(); drawPanel(); $('#panel').scrollIntoView({ block: 'nearest' }); $('#panel h2').focus(); }), btn('Book a test drive', () => testDrive(c), 'line'), btn('Talk to sales', () => contact(full(c)), 'line')), el('p', { className: 'fine', textContent: `Your contact: ${sellerOf(c.id)}, sales (sample name)` }),
-    el('p', { className: 'fine', textContent: 'Studio model built to the published size of the car, shaped from the photos of Alif. Colours are a guide, Alif confirms what is available.' }));
+    el('p', { className: 'fine', textContent: 'Studio model built to the published size of the car, shaped from the photos of Alif. Colours are a guide, Alif confirms what is available.' })); phoneCar(p);
+}
+// On a phone: the name on top, the main button always in reach at the bottom.
+function phoneCar(p) {
+  if (!small.matches) return; phoneBar(building ? 'Build your car' : full(c), () => (building ? $('.back', p) : $('#back')).click(), !building && heart(c));
+  const go = building ? $('.wide', p) : $('.row .btn', p); p.append(el('div', { className: 'cta' }, !building && el('button', { type: 'button', className: 'square', attr: { 'aria-label': 'Talk to sales' }, onclick: () => contact(full(c)) }, icon(PI.call)), go));
 }
 function drawBuild(p) {
   inside ||= interiors[0]; Stage.tell({ cabin: CAB[inside] }); let sent = false; const area = el('textarea', { rows: 3, maxLength: 300, value: text, placeholder: 'Tow bar, roof box, when you need it', oninput: () => { text = area.value; } });
-  const pickModel = el('select', { onchange: () => { pickCar(pickModel.value); drawPanel(); } }, cars.filter((x) => x === c || shown().includes(x)).map((x) => el('option', { value: x.id, textContent: full(x), selected: x === c })));
+  const pickModel = drop({ label: 'Model', value: c.id, onchange: () => { pickCar(pickModel.value); drawPanel(); } }, cars.filter((x) => x === c || shown().includes(x)).map((x) => carItem(x)));
   const send = () => { if (sent) return; signIn(() => { if (sent) return; sent = true; const { id, no } = act.placeOrder({ carId: c.id, paint: paint.name, interior: inside, trim, note: text }); if (no) { sent = false; return toast(no); } location.href = `account.html#sent/${encodeURIComponent(id)}`; }, 'Alif needs a name for your quotation.'); };
   p.replaceChildren(el('button', { type: 'button', className: 'back', onclick: () => { building = false; remember(); drawPanel(); } }, icon(IC.left), 'Back to the car'), el('h2', { textContent: 'Build your car', tabIndex: -1 }), field('Model', pickModel),
     el('div', { className: 'group' }, el('h3', { textContent: 'Version' }), choices(c.trims, trim, (v) => { trim = v; }, 'Version')), dots(), cabins(), field('Anything else?', area), btn('Ask Alif for a quotation', send, 'wide'),
